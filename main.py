@@ -9,8 +9,7 @@ os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
     f.write(LINE)
 
-# Read back and verify the file is byte-for-byte the line:
-# catches any trailing-newline or encoding slip at run time.
+# Read back and verify the file holds exactly the line, byte for byte.
 with open("/output/entry.txt", "rb") as f:
     assert f.read() == LINE.encode("utf-8")
 
